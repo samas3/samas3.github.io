@@ -116,6 +116,7 @@
 &lt;/ol&gt;
 &lt;p&gt;&lt;a href="https://huggingface.co/spaces/tencent/Hunyuan3D-2"&gt;官方试用网站&lt;/a&gt;&lt;/p&gt;</description></item><item><title>关于</title><link>https://samas3.github.io/about/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://samas3.github.io/about/</guid><description>&lt;p&gt;这里是 &lt;a href="https://github.com/samas3"&gt;samas3&lt;/a&gt; 的个人主页。&lt;/p&gt;
 &lt;p&gt;以理性解构世界，让 AI 带来爱；以人本约束技术，让爱不被算法替代。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://github.com/stats-organization/github-stats-extended"&gt;&lt;img alt="GitHub stats" loading="lazy" src="https://github-stats-extended.vercel.app/api?username=samas3"&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;h2 id="我的仓库"&gt;我的仓库&lt;/h2&gt;
 &lt;h3 id="本博客与站点"&gt;本博客与站点&lt;/h3&gt;
 &lt;ul&gt;
@@ -142,10 +143,15 @@
 &lt;li&gt;&lt;strong&gt;&lt;a href="https://github.com/samas3/bb-editor"&gt;bb-editor&lt;/a&gt;&lt;/strong&gt; — BasketBros 角色编辑器&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;a href="https://github.com/samas3/WeFlow"&gt;WeFlow&lt;/a&gt;&lt;/strong&gt; — WeFlow fork&lt;/li&gt;
 &lt;/ul&gt;
+&lt;h2 id="辅助插件"&gt;辅助插件&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://github.com/samas3/hornex.pro"&gt;hornex.pro&lt;/a&gt;&lt;/strong&gt; — Hornex.PRO 辅助插件&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://github.com/samas3/JSOverride"&gt;JSOverride&lt;/a&gt;&lt;/strong&gt; — JS 覆盖工具&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;&lt;a href="https://github.com/samas3/image-generation-mcp"&gt;image-generation-mcp&lt;/a&gt;&lt;/strong&gt; — VS Code 图片生成 MCP&lt;/li&gt;
+&lt;/ul&gt;
 &lt;h3 id="其他"&gt;其他&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;&lt;a href="https://github.com/samas3/Netease_url"&gt;Netease_url&lt;/a&gt;&lt;/strong&gt; — 网易云音乐 URL 处理工具&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;&lt;a href="https://github.com/samas3/JSOverride"&gt;JSOverride&lt;/a&gt;&lt;/strong&gt; — JS 覆盖工具&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;a href="https://github.com/samas3/SmartDog"&gt;SmartDog&lt;/a&gt;&lt;/strong&gt; — Jupyter Notebook 学习项目&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;a href="https://github.com/samas3/lx-music-mobile"&gt;lx-music-mobile&lt;/a&gt;&lt;/strong&gt; — LX Music fork&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;&lt;a href="https://github.com/samas3/NicTray"&gt;NicTray&lt;/a&gt;&lt;/strong&gt; — 有线网卡管理工具&lt;/li&gt;
