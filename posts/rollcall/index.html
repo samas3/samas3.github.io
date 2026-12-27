@@ -1,0 +1,125 @@
+<!doctype html><html lang=en dir=auto data-theme=dark><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="index, follow"><title>点名器复刻 | samas3 的网站</title><meta name=description content="引言
+早九二班同学为了解决点名问题，在网上找到了梦畅语音点名软件放到大屏上使用。升入高中后，该文件也流传到了高一20班，成为一段众所周知的佳话（？）。
+为探究该程序的实现，给生物课带来更好的上课效果， 笔者将教室大屏上的 RollCall.exe 文件复制，带回家中使用 REA (Reverse Engineer Anything) 工具进行反编译，最终实现了 100% 的外观及功能还原。现将步骤及踩坑记录如下。
+免责声明
+本文仅供学习，研究和教学目的，方法及代码不用于商业用途。由于原作者网站域名已被其他网站使用，且软件无用户协议，因此无法获得授权。参考代码已开源，该代码不构成对原软件的替代或再发布。
+研究过程中未以绕过软件授权或技术保护措施为目的。本文内容不构成法律意见。读者基于本文内容进行的任何操作，应自行评估并承担相应的法律与技术风险。如果读者将文中技术或代码用于商业目的、对外分发、或绕过任何保护措施，由此产生的后果与作者无关。
+文中使用的 AlphaControls 控件为第三方商业控件，任何将相关技术或控件用于商业产品的行为，需自行取得合法授权。由于其网站域名也已被其他网站使用，现无法通过官方途径获取。
+工具
+
+AI Agent
+Delphi XE2 Lite（由程序信息决定）
+
+步骤
+
+先让你的 AI Agent 下载并安装 REA。该步骤可参考其仓库的安装方法。
+把原 exe 文件交给 Agent 分析逻辑，并让它给出基本信息和“等效代码”。
+
+对于这个文件，其信息如下：
+
+  
+      
+          
+          
+      
+  
+  
+      
+          大小
+          943,616 B
+      
+      
+          解包大小
+          2,599,424 B
+      
+      
+          架构
+          x86 32-bit
+      
+      
+          时间
+          UTC+8 2012-07-15 18:10:20
+      
+      
+          压缩
+          UPX
+      
+      
+          版权
+          版权所有 (C) 2008-2012  梦畅软件
+      
+      
+          3. 根据解包后的 TForm1、DFM 资源和 Delphi 方法表判断为 Delphi VCL 应用
+          
+      
+      
+          4. AI 给出以下文件：Unit1.pas, Unit1.dfm, RollCall.dpr
+          
+      
+      
+          5. Delphi 环境配置：安装 Delphi XE2，按以下步骤导入 AlphaControls
+          
+      
+      
+          1. 找到 Tools → Options → Delphi Options → Library，在 Library Path 中添加源码所在文件夹的路径。
+          
+      
+      
+          2. 双击打开 acntXXX_R.dpk，执行 Project → Build
+          
+      
+      
+          3. 双击打开 acntXXX.dpk，执行 Project → Build
+          
+      
+      
+          4. 进入 Component → Install Packages，点击 Add 按钮，然后选择编译生成的 .bpl 文件（此处位于 C:\Users\Public\Documents\RAD Studio\9.0\Bpl）
+          
+      
+      
+          6. 双击打开 RollCall.dpr，添加 SpeechLib_TLB
+          
+      
+      
+          1. 进入 Component → Import Component&mldr;
+          
+      
+      
+          2. 选择 &ldquo;Import a Type Library&rdquo;，然后在列表中找到并选中 &ldquo;Microsoft Speech Object Library&rdquo;
+          
+      
+      
+          3. 勾选 &ldquo;Generate Component Wrappers&rdquo;，完成添加
+          
+      
+      
+          7. Project → Build，生成的 exe 在项目目录下
+          
+      
+      
+          8. 打开原来 exe 的压缩包结构，在 .rsrc 目录下找到 ico 文件，用 Resource Hacker 等软件添加图标
+          
+      
+  
+
+踩坑
+
+AI 生成的源代码中错误导入了 TsWebLabel（实际在 TsLabel 中，这一步可以把 AlphaControls 源码也给 AI 分析）
+SpeechLib 报 Access Violation：项目 dfm 中未初始化 SpVoice 对象，导致访问空地址
+"><meta name=author content><link rel=canonical href=https://samas3.github.io/posts/rollcall/><link crossorigin=anonymous href=/assets/css/stylesheet.css rel="preload stylesheet" as=style><link rel=icon href=https://samas3.github.io/favicon.ico><link rel=icon type=image/png sizes=16x16 href=https://samas3.github.io/favicon-16x16.png><link rel=icon type=image/png sizes=32x32 href=https://samas3.github.io/favicon-32x32.png><link rel=apple-touch-icon href=https://samas3.github.io/apple-touch-icon.png><meta name=theme-color content="#2e2e33"><link rel=alternate hreflang=en href=https://samas3.github.io/posts/rollcall/><noscript><style>#theme-toggle,.top-link{display:none}</style></noscript><meta property="og:url" content="https://samas3.github.io/posts/rollcall/"><meta property="og:site_name" content="samas3 的网站"><meta property="og:title" content="点名器复刻"><meta property="og:description" content="引言 早九二班同学为了解决点名问题，在网上找到了梦畅语音点名软件放到大屏上使用。升入高中后，该文件也流传到了高一20班，成为一段众所周知的佳话（？）。
+为探究该程序的实现，给生物课带来更好的上课效果， 笔者将教室大屏上的 RollCall.exe 文件复制，带回家中使用 REA (Reverse Engineer Anything) 工具进行反编译，最终实现了 100% 的外观及功能还原。现将步骤及踩坑记录如下。
+免责声明 本文仅供学习，研究和教学目的，方法及代码不用于商业用途。由于原作者网站域名已被其他网站使用，且软件无用户协议，因此无法获得授权。参考代码已开源，该代码不构成对原软件的替代或再发布。
+研究过程中未以绕过软件授权或技术保护措施为目的。本文内容不构成法律意见。读者基于本文内容进行的任何操作，应自行评估并承担相应的法律与技术风险。如果读者将文中技术或代码用于商业目的、对外分发、或绕过任何保护措施，由此产生的后果与作者无关。
+文中使用的 AlphaControls 控件为第三方商业控件，任何将相关技术或控件用于商业产品的行为，需自行取得合法授权。由于其网站域名也已被其他网站使用，现无法通过官方途径获取。
+工具 AI Agent Delphi XE2 Lite（由程序信息决定） 步骤 先让你的 AI Agent 下载并安装 REA。该步骤可参考其仓库的安装方法。 把原 exe 文件交给 Agent 分析逻辑，并让它给出基本信息和“等效代码”。 对于这个文件，其信息如下：
+大小 943,616 B 解包大小 2,599,424 B 架构 x86 32-bit 时间 UTC+8 2012-07-15 18:10:20 压缩 UPX 版权 版权所有 (C) 2008-2012 梦畅软件 3. 根据解包后的 TForm1、DFM 资源和 Delphi 方法表判断为 Delphi VCL 应用 4. AI 给出以下文件：Unit1.pas, Unit1.dfm, RollCall.dpr 5. Delphi 环境配置：安装 Delphi XE2，按以下步骤导入 AlphaControls 1. 找到 Tools → Options → Delphi Options → Library，在 Library Path 中添加源码所在文件夹的路径。 2. 双击打开 acntXXX_R.dpk，执行 Project → Build 3. 双击打开 acntXXX.dpk，执行 Project → Build 4. 进入 Component → Install Packages，点击 Add 按钮，然后选择编译生成的 .bpl 文件（此处位于 C:\Users\Public\Documents\RAD Studio\9.0\Bpl） 6. 双击打开 RollCall.dpr，添加 SpeechLib_TLB 1. 进入 Component → Import Component… 2. 选择 “Import a Type Library”，然后在列表中找到并选中 “Microsoft Speech Object Library” 3. 勾选 “Generate Component Wrappers”，完成添加 7. Project → Build，生成的 exe 在项目目录下 8. 打开原来 exe 的压缩包结构，在 .rsrc 目录下找到 ico 文件，用 Resource Hacker 等软件添加图标 踩坑 AI 生成的源代码中错误导入了 TsWebLabel（实际在 TsLabel 中，这一步可以把 AlphaControls 源码也给 AI 分析） SpeechLib 报 Access Violation：项目 dfm 中未初始化 SpVoice 对象，导致访问空地址"><meta property="og:locale" content="zh_cn"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2026-12-27T14:16:19+08:00"><meta property="article:modified_time" content="2026-12-27T14:16:19+08:00"><meta name=twitter:card content="summary"><meta name=twitter:title content="点名器复刻"><meta name=twitter:description content="引言 早九二班同学为了解决点名问题，在网上找到了梦畅语音点名软件放到大屏上使用。升入高中后，该文件也流传到了高一20班，成为一段众所周知的佳话（？）。
+为探究该程序的实现，给生物课带来更好的上课效果， 笔者将教室大屏上的 RollCall.exe 文件复制，带回家中使用 REA (Reverse Engineer Anything) 工具进行反编译，最终实现了 100% 的外观及功能还原。现将步骤及踩坑记录如下。
+免责声明 本文仅供学习，研究和教学目的，方法及代码不用于商业用途。由于原作者网站域名已被其他网站使用，且软件无用户协议，因此无法获得授权。参考代码已开源，该代码不构成对原软件的替代或再发布。
+研究过程中未以绕过软件授权或技术保护措施为目的。本文内容不构成法律意见。读者基于本文内容进行的任何操作，应自行评估并承担相应的法律与技术风险。如果读者将文中技术或代码用于商业目的、对外分发、或绕过任何保护措施，由此产生的后果与作者无关。
+文中使用的 AlphaControls 控件为第三方商业控件，任何将相关技术或控件用于商业产品的行为，需自行取得合法授权。由于其网站域名也已被其他网站使用，现无法通过官方途径获取。
+工具 AI Agent Delphi XE2 Lite（由程序信息决定） 步骤 先让你的 AI Agent 下载并安装 REA。该步骤可参考其仓库的安装方法。 把原 exe 文件交给 Agent 分析逻辑，并让它给出基本信息和“等效代码”。 对于这个文件，其信息如下：
+大小 943,616 B 解包大小 2,599,424 B 架构 x86 32-bit 时间 UTC+8 2012-07-15 18:10:20 压缩 UPX 版权 版权所有 (C) 2008-2012 梦畅软件 3. 根据解包后的 TForm1、DFM 资源和 Delphi 方法表判断为 Delphi VCL 应用 4. AI 给出以下文件：Unit1.pas, Unit1.dfm, RollCall.dpr 5. Delphi 环境配置：安装 Delphi XE2，按以下步骤导入 AlphaControls 1. 找到 Tools → Options → Delphi Options → Library，在 Library Path 中添加源码所在文件夹的路径。 2. 双击打开 acntXXX_R.dpk，执行 Project → Build 3. 双击打开 acntXXX.dpk，执行 Project → Build 4. 进入 Component → Install Packages，点击 Add 按钮，然后选择编译生成的 .bpl 文件（此处位于 C:\Users\Public\Documents\RAD Studio\9.0\Bpl） 6. 双击打开 RollCall.dpr，添加 SpeechLib_TLB 1. 进入 Component → Import Component… 2. 选择 “Import a Type Library”，然后在列表中找到并选中 “Microsoft Speech Object Library” 3. 勾选 “Generate Component Wrappers”，完成添加 7. Project → Build，生成的 exe 在项目目录下 8. 打开原来 exe 的压缩包结构，在 .rsrc 目录下找到 ico 文件，用 Resource Hacker 等软件添加图标 踩坑 AI 生成的源代码中错误导入了 TsWebLabel（实际在 TsLabel 中，这一步可以把 AlphaControls 源码也给 AI 分析） SpeechLib 报 Access Violation：项目 dfm 中未初始化 SpVoice 对象，导致访问空地址"><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"博客","item":"https://samas3.github.io/posts/"},{"@type":"ListItem","position":2,"name":"点名器复刻","item":"https://samas3.github.io/posts/rollcall/"}]}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","headline":"点名器复刻","name":"点名器复刻","description":"引言 早九二班同学为了解决点名问题，在网上找到了梦畅语音点名软件放到大屏上使用。升入高中后，该文件也流传到了高一20班，成为一段众所周知的佳话（？）。\n为探究该程序的实现，给生物课带来更好的上课效果， 笔者将教室大屏上的 RollCall.exe 文件复制，带回家中使用 REA (Reverse Engineer Anything) 工具进行反编译，最终实现了 100% 的外观及功能还原。现将步骤及踩坑记录如下。\n免责声明 本文仅供学习，研究和教学目的，方法及代码不用于商业用途。由于原作者网站域名已被其他网站使用，且软件无用户协议，因此无法获得授权。参考代码已开源，该代码不构成对原软件的替代或再发布。\n研究过程中未以绕过软件授权或技术保护措施为目的。本文内容不构成法律意见。读者基于本文内容进行的任何操作，应自行评估并承担相应的法律与技术风险。如果读者将文中技术或代码用于商业目的、对外分发、或绕过任何保护措施，由此产生的后果与作者无关。\n文中使用的 AlphaControls 控件为第三方商业控件，任何将相关技术或控件用于商业产品的行为，需自行取得合法授权。由于其网站域名也已被其他网站使用，现无法通过官方途径获取。\n工具 AI Agent Delphi XE2 Lite（由程序信息决定） 步骤 先让你的 AI Agent 下载并安装 REA。该步骤可参考其仓库的安装方法。 把原 exe 文件交给 Agent 分析逻辑，并让它给出基本信息和“等效代码”。 对于这个文件，其信息如下：\n大小 943,616 B 解包大小 2,599,424 B 架构 x86 32-bit 时间 UTC+8 2012-07-15 18:10:20 压缩 UPX 版权 版权所有 (C) 2008-2012 梦畅软件 3. 根据解包后的 TForm1、DFM 资源和 Delphi 方法表判断为 Delphi VCL 应用 4. AI 给出以下文件：Unit1.pas, Unit1.dfm, RollCall.dpr 5. Delphi 环境配置：安装 Delphi XE2，按以下步骤导入 AlphaControls 1. 找到 Tools → Options → Delphi Options → Library，在 Library Path 中添加源码所在文件夹的路径。 2. 双击打开 acntXXX_R.dpk，执行 Project → Build 3. 双击打开 acntXXX.dpk，执行 Project → Build 4. 进入 Component → Install Packages，点击 Add 按钮，然后选择编译生成的 .bpl 文件（此处位于 C:\\Users\\Public\\Documents\\RAD Studio\\9.0\\Bpl） 6. 双击打开 RollCall.dpr，添加 SpeechLib_TLB 1. 进入 Component → Import Component\u0026hellip; 2. 选择 \u0026ldquo;Import a Type Library\u0026rdquo;，然后在列表中找到并选中 \u0026ldquo;Microsoft Speech Object Library\u0026rdquo; 3. 勾选 \u0026ldquo;Generate Component Wrappers\u0026rdquo;，完成添加 7. Project → Build，生成的 exe 在项目目录下 8. 打开原来 exe 的压缩包结构，在 .rsrc 目录下找到 ico 文件，用 Resource Hacker 等软件添加图标 踩坑 AI 生成的源代码中错误导入了 TsWebLabel（实际在 TsLabel 中，这一步可以把 AlphaControls 源码也给 AI 分析） SpeechLib 报 Access Violation：项目 dfm 中未初始化 SpVoice 对象，导致访问空地址 ","keywords":[],"articleBody":"引言 早九二班同学为了解决点名问题，在网上找到了梦畅语音点名软件放到大屏上使用。升入高中后，该文件也流传到了高一20班，成为一段众所周知的佳话（？）。\n为探究该程序的实现，给生物课带来更好的上课效果， 笔者将教室大屏上的 RollCall.exe 文件复制，带回家中使用 REA (Reverse Engineer Anything) 工具进行反编译，最终实现了 100% 的外观及功能还原。现将步骤及踩坑记录如下。\n免责声明 本文仅供学习，研究和教学目的，方法及代码不用于商业用途。由于原作者网站域名已被其他网站使用，且软件无用户协议，因此无法获得授权。参考代码已开源，该代码不构成对原软件的替代或再发布。\n研究过程中未以绕过软件授权或技术保护措施为目的。本文内容不构成法律意见。读者基于本文内容进行的任何操作，应自行评估并承担相应的法律与技术风险。如果读者将文中技术或代码用于商业目的、对外分发、或绕过任何保护措施，由此产生的后果与作者无关。\n文中使用的 AlphaControls 控件为第三方商业控件，任何将相关技术或控件用于商业产品的行为，需自行取得合法授权。由于其网站域名也已被其他网站使用，现无法通过官方途径获取。\n工具 AI Agent Delphi XE2 Lite（由程序信息决定） 步骤 先让你的 AI Agent 下载并安装 REA。该步骤可参考其仓库的安装方法。 把原 exe 文件交给 Agent 分析逻辑，并让它给出基本信息和“等效代码”。 对于这个文件，其信息如下：\n大小 943,616 B 解包大小 2,599,424 B 架构 x86 32-bit 时间 UTC+8 2012-07-15 18:10:20 压缩 UPX 版权 版权所有 (C) 2008-2012 梦畅软件 3. 根据解包后的 TForm1、DFM 资源和 Delphi 方法表判断为 Delphi VCL 应用 4. AI 给出以下文件：Unit1.pas, Unit1.dfm, RollCall.dpr 5. Delphi 环境配置：安装 Delphi XE2，按以下步骤导入 AlphaControls 1. 找到 Tools → Options → Delphi Options → Library，在 Library Path 中添加源码所在文件夹的路径。 2. 双击打开 acntXXX_R.dpk，执行 Project → Build 3. 双击打开 acntXXX.dpk，执行 Project → Build 4. 进入 Component → Install Packages，点击 Add 按钮，然后选择编译生成的 .bpl 文件（此处位于 C:\\Users\\Public\\Documents\\RAD Studio\\9.0\\Bpl） 6. 双击打开 RollCall.dpr，添加 SpeechLib_TLB 1. 进入 Component → Import Component… 2. 选择 “Import a Type Library”，然后在列表中找到并选中 “Microsoft Speech Object Library” 3. 勾选 “Generate Component Wrappers”，完成添加 7. Project → Build，生成的 exe 在项目目录下 8. 打开原来 exe 的压缩包结构，在 .rsrc 目录下找到 ico 文件，用 Resource Hacker 等软件添加图标 踩坑 AI 生成的源代码中错误导入了 TsWebLabel（实际在 TsLabel 中，这一步可以把 AlphaControls 源码也给 AI 分析） SpeechLib 报 Access Violation：项目 dfm 中未初始化 SpVoice 对象，导致访问空地址 ","wordCount":"174","inLanguage":"en","datePublished":"2026-12-27T14:16:19+08:00","dateModified":"2026-12-27T14:16:19+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://samas3.github.io/posts/rollcall/"},"publisher":{"@type":"Organization","name":"samas3 的网站","logo":{"@type":"ImageObject","url":"https://samas3.github.io/favicon.ico"}}}</script></head><body id=top><header class=header><nav class=header-nav><div class=logo><a href=https://samas3.github.io/ accesskey=h title="samas3 的网站 (Alt + H)">samas3 的网站</a></div><ul id=menu class=menu><li><a href=https://samas3.github.io/ title=首页><span>首页</span></a></li><li><a href=https://samas3.github.io/posts/ title=博客><span>博客</span></a></li><li><a href=https://samas3.github.io/about/ title=关于><span>关于</span></a></li><li class=menu-avatar><a href=https://github.com/samas3 target=_blank rel="noopener noreferrer" title="GitHub 主页"><img src=https://samas3.github.io/avatar.jpg alt=avatar width=32 height=32></a></li></ul></nav></header><main class=main><article class=post-single><header class=post-header><h1 class="post-title entry-hint-parent">点名器复刻</h1><div class=post-meta><span title=2026-12-27T14:16:19+08:00>December 27, 2026</span></div></header><div class="post-content md-content"><h2 id=引言>引言<a hidden class=anchor aria-hidden=true href=#引言>#</a></h2><p>早九二班同学为了解决点名问题，在网上找到了<code>梦畅语音点名软件</code>放到大屏上使用。升入高中后，该文件也流传到了高一20班，成为一段众所周知的佳话（？）。</p><p>为探究该程序的实现，<del>给生物课带来更好的上课效果，</del> 笔者将教室大屏上的 <code>RollCall.exe</code> 文件复制，带回家中使用 <a href=https://github.com/morluto/rea>REA</a> (Reverse Engineer Anything) 工具进行反编译，最终实现了 100% 的外观及功能还原。现将步骤及踩坑记录如下。</p><h2 id=免责声明>免责声明<a hidden class=anchor aria-hidden=true href=#免责声明>#</a></h2><p>本文仅供学习，研究和教学目的，方法及代码不用于商业用途。由于原作者<a href=https://www.mengchang.com>网站</a>域名已被其他网站使用，且软件无用户协议，因此无法获得授权。参考代码已<a href=https://github.com/samas3/rollcall_rebuild>开源</a>，该代码不构成对原软件的替代或再发布。</p><p>研究过程中未以绕过软件授权或技术保护措施为目的。本文内容不构成法律意见。读者基于本文内容进行的任何操作，应自行评估并承担相应的法律与技术风险。如果读者将文中技术或代码用于商业目的、对外分发、或绕过任何保护措施，由此产生的后果与作者无关。</p><p>文中使用的 AlphaControls 控件为第三方商业控件，任何将相关技术或控件用于商业产品的行为，需自行取得合法授权。由于其<a href=https://www.alphaskins.com>网站</a>域名也已被其他网站使用，现无法通过官方途径获取。</p><h2 id=工具>工具<a hidden class=anchor aria-hidden=true href=#工具>#</a></h2><ul><li>AI Agent</li><li><a href=https://www.jb51.net/softs/40661.html>Delphi XE2 Lite</a>（由程序信息决定）</li></ul><h2 id=步骤>步骤<a hidden class=anchor aria-hidden=true href=#步骤>#</a></h2><ol><li>先让你的 AI Agent 下载并安装 REA。该步骤可参考其仓库的安装方法。</li><li>把原 exe 文件交给 Agent 分析逻辑，并让它给出基本信息和“等效代码”。</li></ol><p>对于这个文件，其信息如下：</p><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>大小</td><td>943,616 B</td></tr><tr><td>解包大小</td><td>2,599,424 B</td></tr><tr><td>架构</td><td>x86 32-bit</td></tr><tr><td>时间</td><td>UTC+8 2012-07-15 18:10:20</td></tr><tr><td>压缩</td><td>UPX</td></tr><tr><td>版权</td><td>版权所有 (C) 2008-2012 梦畅软件</td></tr><tr><td>3. 根据解包后的 TForm1、DFM 资源和 Delphi 方法表判断为 Delphi VCL 应用</td><td></td></tr><tr><td>4. AI 给出以下文件：<code>Unit1.pas</code>, <code>Unit1.dfm</code>, <code>RollCall.dpr</code></td><td></td></tr><tr><td>5. Delphi 环境配置：安装 Delphi XE2，按以下步骤导入 AlphaControls</td><td></td></tr><tr><td>1. 找到 Tools → Options → Delphi Options → Library，在 Library Path 中添加源码所在文件夹的路径。</td><td></td></tr><tr><td>2. 双击打开 <code>acntXXX_R.dpk</code>，执行 Project → Build</td><td></td></tr><tr><td>3. 双击打开 <code>acntXXX.dpk</code>，执行 Project → Build</td><td></td></tr><tr><td>4. 进入 Component → Install Packages，点击 Add 按钮，然后选择编译生成的 .bpl 文件（此处位于 <code>C:\Users\Public\Documents\RAD Studio\9.0\Bpl</code>）</td><td></td></tr><tr><td>6. 双击打开 <code>RollCall.dpr</code>，添加 SpeechLib_TLB</td><td></td></tr><tr><td>1. 进入 Component → Import Component&mldr;</td><td></td></tr><tr><td>2. 选择 &ldquo;Import a Type Library&rdquo;，然后在列表中找到并选中 &ldquo;Microsoft Speech Object Library&rdquo;</td><td></td></tr><tr><td>3. 勾选 &ldquo;Generate Component Wrappers&rdquo;，完成添加</td><td></td></tr><tr><td>7. Project → Build，生成的 exe 在项目目录下</td><td></td></tr><tr><td>8. 打开原来 exe 的压缩包结构，在 <code>.rsrc</code> 目录下找到 ico 文件，用 Resource Hacker 等软件添加图标</td><td></td></tr></tbody></table><h2 id=踩坑>踩坑<a hidden class=anchor aria-hidden=true href=#踩坑>#</a></h2><ul><li>AI 生成的源代码中错误导入了 TsWebLabel（实际在 TsLabel 中，这一步可以把 AlphaControls 源码也给 AI 分析）</li><li>SpeechLib 报 Access Violation：项目 dfm 中未初始化 SpVoice 对象，导致访问空地址</li></ul></div><footer class=post-footer><ul class=post-tags></ul><p class=post-footer-note>风带来故事的种子，时间使之发芽</p></footer></article></main><footer class=footer><span>&copy; 2026 <a href=https://samas3.github.io/>samas3 的网站</a></span> ·
+<span>Powered by
+<a href="https://gohugo.io/?utm_source=papermod" rel=noopener target=_blank>Hugo</a> &
+<a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a></span></footer><a href=#top id=top-link class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey=g><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+</a><script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10));let t;menu.addEventListener("scroll",function(){clearTimeout(t),t=setTimeout(function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)},150)},{passive:!0})}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){var n=this.getAttribute("href").substr(1);const t=document.querySelector(`[id='${decodeURIComponent(n)}']`);if(!t)return;e.preventDefault(),window.matchMedia("(prefers-reduced-motion: reduce)").matches?t.scrollIntoView():t.scrollIntoView({behavior:"smooth"}),t.tabIndex<0&&!t.hasAttribute("tabindex")&&t.setAttribute("tabindex","-1"),t.focus({preventScroll:!0}),n==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${n}`)})})</script><script>var toplink=document.getElementById("top-link"),scrollTicking=!1;window.addEventListener("scroll",function(){if(scrollTicking)return;scrollTicking=!0,requestAnimationFrame(function(){const e=window.innerHeight,t=document.body.scrollTop>e||document.documentElement.scrollTop>e;toplink.classList.toggle("hidden",!t),scrollTicking=!1})},{passive:!0})</script></body></html>
